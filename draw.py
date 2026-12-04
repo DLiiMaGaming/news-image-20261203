@@ -318,7 +318,13 @@ def main():
            font=font(FONT, 13), fill=GREY, anchor="mt")
 
     out = os.path.join(HERE, "entry.png")
-    img.save(out, "PNG", optimize=True)
+    # Palette PNG: the page is flat colours plus antialiased text, so 96
+    # colours keep it visually identical at well under half the RGB size.
+    # (Kept small on purpose: the GitHub push path caps one argument.)
+    pal = img.convert("RGB").quantize(
+        colors=96, method=Image.Quantize.MEDIANCUT,
+        dither=Image.Dither.NONE)
+    pal.save(out, "PNG", optimize=True)
     print("wrote", out, os.path.getsize(out), "bytes")
 
 
